@@ -1,0 +1,217 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classBackgroundColor #FFFDF8
+skinparam classBorderColor #5F4638
+skinparam arrowColor #5F4638
+hide empty members
+title Diagrama de classes | Persistência e aplicação
+interface "IPersistencia<T>" as IPersistencia {
+  +inserir(objeto: T): boolean
+  +alterar(objeto: T): boolean
+  +excluir(objeto: T): boolean
+  +procurarPorCodigo(objeto: T): T
+  +pesquisarTodos(): List<T>
+}
+class Main {
+  +main(args: String[]): void
+}
+class Conexao {
+  +{static} conectar(): Connection
+  +{static} fechar(conn: Connection): void
+  +{static} desfazer(conn: Connection): void
+}
+package "BO" {
+class ClienteBO {
+  +inserir(objeto: Cliente): boolean
+  +alterar(objeto: Cliente): boolean
+  +excluir(objeto: Cliente): boolean
+  +procurarPorCodigo(objeto: Cliente): Cliente
+  +pesquisarTodos(): List<Cliente>
+}
+class FuncionarioBO {
+  +inserir(objeto: Funcionario): boolean
+  +alterar(objeto: Funcionario): boolean
+  +excluir(objeto: Funcionario): boolean
+  +procurarPorCodigo(objeto: Funcionario): Funcionario
+  +pesquisarTodos(): List<Funcionario>
+}
+class FornecedorBO {
+  +inserir(objeto: Fornecedor): boolean
+  +alterar(objeto: Fornecedor): boolean
+  +excluir(objeto: Fornecedor): boolean
+  +procurarPorCodigo(objeto: Fornecedor): Fornecedor
+  +pesquisarTodos(): List<Fornecedor>
+}
+class ProdutoBO {
+  +inserir(objeto: Produto): boolean
+  +alterar(objeto: Produto): boolean
+  +excluir(objeto: Produto): boolean
+  +procurarPorCodigo(objeto: Produto): Produto
+  +pesquisarTodos(): List<Produto>
+}
+class IngredienteBO {
+  +inserir(objeto: Ingrediente): boolean
+  +alterar(objeto: Ingrediente): boolean
+  +excluir(objeto: Ingrediente): boolean
+  +procurarPorCodigo(objeto: Ingrediente): Ingrediente
+  +pesquisarTodos(): List<Ingrediente>
+}
+class ReceitaBO {
+  +inserir(objeto: Receita): boolean
+  +alterar(objeto: Receita): boolean
+  +excluir(objeto: Receita): boolean
+  +procurarPorCodigo(objeto: Receita): Receita
+  +pesquisarTodos(): List<Receita>
+}
+class PedidoBO {
+  +inserir(pedido: Pedido): boolean
+  +cancelar(pedido: Pedido): boolean
+  +procurarPorCodigo(pedido: Pedido): Pedido
+  +pesquisarTodos(): List<Pedido>
+}
+class VendaBO {
+  +inserir(venda: Venda): boolean
+  +pesquisarTodos(): List<Venda>
+}
+class RelatorioBO {
+  +faturamentoDiario(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +faturamentoSemanal(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +faturamentoMensal(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +produtosMaisVendidos(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +pedidosPorPeriodo(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +vendasPorPagamento(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +quantidadePorPagamento(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +estoqueProdutos(): List<LinhaRelatorio>
+  +estoqueIngredientes(): List<LinhaRelatorio>
+  +historicoCliente(codigo: int): List<LinhaRelatorio>
+}
+}
+package "DAO" {
+class ClienteDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Cliente): boolean
+  +alterar(objeto: Cliente): boolean
+  +excluir(objeto: Cliente): boolean
+  +procurarPorCodigo(objeto: Cliente): Cliente
+  +pesquisarTodos(): List<Cliente>
+  +montarLista(rs: ResultSet): List<Cliente>
+}
+class FuncionarioDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Funcionario): boolean
+  +alterar(objeto: Funcionario): boolean
+  +excluir(objeto: Funcionario): boolean
+  +procurarPorCodigo(objeto: Funcionario): Funcionario
+  +pesquisarTodos(): List<Funcionario>
+  +montarLista(rs: ResultSet): List<Funcionario>
+}
+class FornecedorDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Fornecedor): boolean
+  +alterar(objeto: Fornecedor): boolean
+  +excluir(objeto: Fornecedor): boolean
+  +procurarPorCodigo(objeto: Fornecedor): Fornecedor
+  +pesquisarTodos(): List<Fornecedor>
+  +montarLista(rs: ResultSet): List<Fornecedor>
+}
+class ProdutoDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Produto): boolean
+  +alterar(objeto: Produto): boolean
+  +excluir(objeto: Produto): boolean
+  +procurarPorCodigo(objeto: Produto): Produto
+  +pesquisarTodos(): List<Produto>
+  +montarLista(rs: ResultSet): List<Produto>
+}
+class IngredienteDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Ingrediente): boolean
+  +alterar(objeto: Ingrediente): boolean
+  +excluir(objeto: Ingrediente): boolean
+  +procurarPorCodigo(objeto: Ingrediente): Ingrediente
+  +pesquisarTodos(): List<Ingrediente>
+  +montarLista(rs: ResultSet): List<Ingrediente>
+}
+class ReceitaDAO {
+  ~NOMEDATABELA: String
+  +inserir(objeto: Receita): boolean
+  +alterar(objeto: Receita): boolean
+  +excluir(objeto: Receita): boolean
+  +procurarPorCodigo(objeto: Receita): Receita
+  +pesquisarTodos(): List<Receita>
+  +montarLista(rs: ResultSet): List<Receita>
+}
+class PedidoDAO {
+  +inserir(pedido: Pedido): boolean
+  +cancelar(pedido: Pedido): boolean
+  +procurarPorCodigo(pedido: Pedido): Pedido
+  +pesquisarTodos(): List<Pedido>
+}
+class VendaDAO {
+  +inserir(venda: Venda): boolean
+  +pesquisarTodos(): List<Venda>
+}
+class RelatorioDAO {
+  +faturamentoDiario(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +faturamentoSemanal(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +faturamentoMensal(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +produtosMaisVendidos(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +pedidosPorPeriodo(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +estoqueProdutos(): List<LinhaRelatorio>
+  +estoqueIngredientes(): List<LinhaRelatorio>
+  +vendasPorPagamento(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +quantidadePorPagamento(inicio: LocalDate, fim: LocalDate): List<LinhaRelatorio>
+  +historicoCliente(codigo: int): List<LinhaRelatorio>
+}
+}
+Main ..> ClienteBO
+ClienteBO ..> ClienteDAO
+ClienteDAO ..> Conexao
+IPersistencia <|.. ClienteBO
+IPersistencia <|.. ClienteDAO
+Main ..> FuncionarioBO
+FuncionarioBO ..> FuncionarioDAO
+FuncionarioDAO ..> Conexao
+IPersistencia <|.. FuncionarioBO
+IPersistencia <|.. FuncionarioDAO
+Main ..> FornecedorBO
+FornecedorBO ..> FornecedorDAO
+FornecedorDAO ..> Conexao
+IPersistencia <|.. FornecedorBO
+IPersistencia <|.. FornecedorDAO
+Main ..> ProdutoBO
+ProdutoBO ..> ProdutoDAO
+ProdutoDAO ..> Conexao
+IPersistencia <|.. ProdutoBO
+IPersistencia <|.. ProdutoDAO
+Main ..> IngredienteBO
+IngredienteBO ..> IngredienteDAO
+IngredienteDAO ..> Conexao
+IPersistencia <|.. IngredienteBO
+IPersistencia <|.. IngredienteDAO
+Main ..> ReceitaBO
+ReceitaBO ..> ReceitaDAO
+ReceitaDAO ..> Conexao
+IPersistencia <|.. ReceitaBO
+IPersistencia <|.. ReceitaDAO
+Main ..> PedidoBO
+PedidoBO ..> PedidoDAO
+PedidoDAO ..> Conexao
+Main ..> VendaBO
+VendaBO ..> VendaDAO
+VendaDAO ..> Conexao
+Main ..> RelatorioBO
+RelatorioBO ..> RelatorioDAO
+RelatorioDAO ..> Conexao
+VendaBO ..> PedidoBO
+VendaDAO ..> PedidoDAO
+PedidoBO ..> ClienteDAO
+PedidoBO ..> FuncionarioDAO
+PedidoBO ..> ProdutoDAO
+ProdutoBO ..> FornecedorDAO
+IngredienteBO ..> FornecedorDAO
+ReceitaBO ..> ProdutoDAO
+ReceitaBO ..> IngredienteDAO
+
+@enduml

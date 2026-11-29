@@ -1,0 +1,108 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classBackgroundColor #FFFDF8
+skinparam classBorderColor #5F4638
+skinparam arrowColor #5F4638
+hide empty members
+title Diagrama de classes | Domínio
+abstract class Pessoa {
+  -codigo: int
+  -nome: String
+  -telefone: String
+  +{abstract} tipoPessoa(): String
+}
+class Cliente {
+  +tipoPessoa(): String
+}
+class Funcionario {
+  -cargo: String
+  +tipoPessoa(): String
+}
+class Fornecedor {
+  -codigo: int
+  -nome: String
+  -telefone: String
+}
+class Produto {
+  -codigo: int
+  -nome: String
+  -preco: double
+  -tipo: TipoProduto
+  -estoque: int
+  -estoqueMinimo: int
+  -fornecedor: Fornecedor
+}
+class Ingrediente {
+  -codigo: int
+  -nome: String
+  -unidade: String
+  -estoque: double
+  -estoqueMinimo: double
+  -fornecedor: Fornecedor
+}
+class Receita {
+  -codigo: int
+  -produto: Produto
+  -ingrediente: Ingrediente
+  -quantidade: double
+}
+class Pedido {
+  -codigo: int
+  -data: LocalDate
+  -cliente: Cliente
+  -funcionario: Funcionario
+  -status: StatusPedido
+  -itens: List<ItemPedido>
+  +adicionarItem(item: ItemPedido): boolean
+  +calcularTotal(): double
+}
+class ItemPedido {
+  -produto: Produto
+  -quantidade: int
+  -precoUnitario: double
+  +calcularSubtotal(): double
+}
+class Venda {
+  -codigo: int
+  -pedido: Pedido
+  -data: LocalDate
+  -formaPagamento: FormaPagamento
+  +calcularTotal(): double
+}
+class LinhaRelatorio {
+  -descricao: String
+  -valor: double
+}
+enum TipoProduto {
+  PRONTO
+  PREPARADO
+}
+enum StatusPedido {
+  ABERTO
+  FINALIZADO
+  CANCELADO
+}
+enum FormaPagamento {
+  PIX
+  DINHEIRO
+  DEBITO
+  CREDITO
+}
+Pessoa <|-- Cliente
+Pessoa <|-- Funcionario
+Cliente "1" -- "0..*" Pedido
+Funcionario "1" -- "0..*" Pedido
+Pedido "1" *-- "1..*" ItemPedido
+ItemPedido "0..*" -- "1" Produto
+Venda "0..1" -- "1" Pedido
+Produto "1" -- "0..*" Receita
+Ingrediente "1" -- "0..*" Receita
+Fornecedor "0..1" -- "0..*" Produto
+Fornecedor "1" -- "0..*" Ingrediente
+Produto ..> TipoProduto
+Pedido ..> StatusPedido
+Venda ..> FormaPagamento
+
+note bottom of Pedido : 1..* itens para pedidos gravados;
+@enduml

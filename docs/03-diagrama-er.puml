@@ -5,23 +5,28 @@ skinparam classBackgroundColor #FFFDF8
 skinparam classBorderColor #5F4638
 skinparam arrowColor #5F4638
 hide empty members
+
 title Diagrama entidade-relacionamento | MySQL
+
 entity cliente {
   codigo : INT <<PK>>
   nome : VARCHAR(100)
   telefone : VARCHAR(30)
 }
+
 entity funcionario {
   codigo : INT <<PK>>
   nome : VARCHAR(100)
   telefone : VARCHAR(30)
   cargo : VARCHAR(60)
 }
+
 entity fornecedor {
   codigo : INT <<PK>>
   nome : VARCHAR(100) <<UQ>>
   telefone : VARCHAR(30)
 }
+
 entity produto {
   codigo : INT <<PK>>
   nome : VARCHAR(100) <<UQ>>
@@ -31,6 +36,7 @@ entity produto {
   estoque_minimo : INT
   fornecedor_codigo : INT NULL <<FK>>
 }
+
 entity ingrediente {
   codigo : INT <<PK>>
   nome : VARCHAR(100) <<UQ>>
@@ -39,12 +45,14 @@ entity ingrediente {
   estoque_minimo : DECIMAL(12,3)
   fornecedor_codigo : INT <<FK>>
 }
+
 entity receita {
   codigo : INT <<PK>>
   produto_codigo : INT <<FK>>
   ingrediente_codigo : INT <<FK>>
   quantidade : DECIMAL(12,3)
 }
+
 entity pedido {
   codigo : INT <<PK>>
   data_pedido : DATE
@@ -52,18 +60,21 @@ entity pedido {
   funcionario_codigo : INT <<FK>>
   status : ENUM
 }
+
 entity item_pedido {
   pedido_codigo : INT <<PK,FK>>
   produto_codigo : INT <<PK,FK>>
   quantidade : INT
   preco_unitario : DECIMAL(10,2)
 }
+
 entity venda {
   codigo : INT <<PK>>
   pedido_codigo : INT <<FK,UQ>>
   data_venda : DATE
   forma_pagamento : ENUM
 }
+
 cliente ||--o{ pedido
 funcionario ||--o{ pedido
 pedido ||--|{ item_pedido
@@ -73,5 +84,6 @@ produto ||--o{ receita
 ingrediente ||--o{ receita
 fornecedor o|--o{ produto
 fornecedor ||--o{ ingrediente
+
 note bottom of receita : UNIQUE (produto_codigo, ingrediente_codigo)
 @enduml

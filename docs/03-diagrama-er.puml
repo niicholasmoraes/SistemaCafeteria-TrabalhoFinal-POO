@@ -77,12 +77,12 @@ entity venda {
 
 cliente ||--o{ pedido
 funcionario ||--o{ pedido
-pedido ||--|{ item_pedido
+pedido ||--o{ item_pedido
 produto ||--o{ item_pedido
 pedido ||--o| venda
 produto ||--o{ receita
 ingrediente ||--o{ receita
-fornecedor o|--o{ produto
+fornecedor |o--o{ produto
 fornecedor ||--o{ ingrediente
 
 note bottom of receita : UNIQUE (produto_codigo, ingrediente_codigo)

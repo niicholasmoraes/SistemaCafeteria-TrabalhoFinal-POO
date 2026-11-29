@@ -1,6 +1,3 @@
-# SistemaCafeteria-TrabalhoFinal-POO
-Sistema de gerenciamento de uma cafeteria desenvolvido em Java e MySQL para a disciplina de Programação Orientada a Objetos. - IFC - Nicholas Moraes Souza
-
 # Sistema de Gerenciamento de uma Cafeteria
 
 Trabalho final da disciplina de Programação Orientada a Objetos I.
